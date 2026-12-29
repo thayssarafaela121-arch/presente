@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title> Memórias </title>
+    <style>
+        body {
+            background-color: #F6F0E8;
+            font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+            text-align: center;
+            padding: 60px;
+        }
+
+        h1 {
+            color: #A33B5D;
+            font-size: 30px;
+            font-family: Georgia, 'Times New Roman', Times, serif;
+        }
+        h2 {
+            color: #d14976;
+            font-size: 20px;
+            font-family: Georgia, 'Times New Roman', Times, serif;
+        }
+        p {
+            color: #6e6a5f;
+            font-size: 18px;
+        }
+
+        .galeria {
+            display: flex;
+            justify-content: center;
+            margin-top: 30px;
+        }
+
+        .imagem {
+            width: 500px;
+            height: auto;
+            background-color: #E55D87;
+            border-radius: 35px;
+            border: solid #F5A3B7 5px;
+        }
+
+        .imagem img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(100%);
+            transition: 1.0s;
+            border-radius: 35px;
+            border: #F5A3B7 5px;
+        }
+
+        .imagem img:hover {
+            filter: grayscale(0%);
+        }
+
+        #resposta {
+            color: #A33B5D;
+            border-left: solid 3px #e8809a;
+            background-color: #F5A3B7;
+            font-size: 15px;
+            padding: 15px;
+            border-radius: 15px;
+            width: 200px;
+            display: none;
+            margin: 20px auto;
+
+        }
+
+        .caixa-resposta {
+            color: #A33B5D;
+            border-left: solid 3px #e8809a;
+            background-color: #F5A3B7;
+            font-size: 15px;
+            padding: 15px;
+            border-radius: 15px;
+            width: 260px;
+            max-width: 90%;
+            display: none;
+            margin: 20px auto;
+        }
+
+        #nome_errado {
+            display: none;
+            color: #A33B5D;
+            border-left: solid 3px #e8809a;
+            background-color: #F5A3B7;
+            font-size: 15px;
+            padding: 15px;
+            border-radius: 15px;
+            width: 200px;
+            margin: 20px auto;
+        }
+
+        .grupo-button {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            margin: 15px;
+        }
+
+        .opcao {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            cursor: grab;
+        }
+
+        button {
+            font-size: 15px;
+            background-color: #E55D87;
+            cursor: grab;
+            padding: 14px 28px;
+            gap: 20px;
+            border: none;
+            border-radius: 15px;
+            color: #F6F0E8;
+            box-shadow: 0 8px 0 #A33B5D;
+        }
+
+        button:active {
+            transform: translateY(8px);
+            box-shadow: none;
+            cursor: grabbing;
+        }
+
+        input[type="text"] {
+            border: 2px solid transparent;
+            border-radius: 15px;
+            width: 200px;
+            height: 30px;
+            padding-left: 10px;
+        }
+
+        input[type="checkbox"] {
+            outline: none;
+            accent-color: #E55D87;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+
+        input[type="checkbox"]:checked {
+            outline: none;
+            accent-color: #E55D87;
+            cursor: pointer;
+        }
+
+        input[type="text"]:focus {
+            border-color: #A33B5D;
+            outline: none;
+        }
+
+        .caixa-resultado {
+            margin: 40px auto 0;
+            padding: 24px;
+            max-width: 420px;
+            background-color: #F5A3B7;
+            border: 4px solid #A33B5D;
+            border-radius: 25px;
+            color: #A33B5D;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>QUIZ DAS MEMÓRIAS !!!</h1>
+    <p>Nesse site vai ser testado sua capacidade de
+        lembrar de momentos que passamos juntos nesses 6 anos!!!</p>
+    <p>⋆.˚✮🎧✮˚.⋆</p>
+    <br><br>
+    <p>Primeiramente, escreva seu nome para eu saber que é o meu namorado...</p>
+    <p>𓍢ִ໋🌷͙֒✧˚ ༘ ⋆｡˚♡</p>
+    <input type="text" id="campo_nome" placeholder="Digite aqui">
+    <input type="checkbox" id="chak" onclick="VerificarNome()">
+    <p>☆────୨ৎ────☆</p>
+    <p id="nome_errado"></p>
+
+    <!-- MEMÓRIA 1 -->
+    <div class="galeria">
+        <div class="imagem">
+            <img src="foto1.jpeg" alt="Memória 1">
+        </div>
+    </div>
+    <h1>Você se lembra?</h1>
+    <p>Nesse dia...
+        Foi o dia dos namorados, foi quando você me entregou nossas 
+        alianças com nossos nomes escritos dentro, nos almoçamos so que 
+        você teve que ir embora logo depois.
+    </p>
+    <h2>Essa memória é verdadeira?</h2>
+    <div class="grupo-button">
+        <button type="button" class="opcao" onclick="responder(1, 'certa', 'Memória 1')"> SIM </button>
+        <button type="button" class="opcao" onclick="responder(1, 'errada', 'Memória 1')"> NÃO </button>
+    </div>
+    <p>☆────୨ৎ────☆</p>
+    <p id="resposta1" class="caixa-resposta"></p>
+
+    <!-- MEMÓRIA 2 -->
+    <div class="galeria">
+        <div class="imagem">
+            <img src="foto2.jpeg" alt="Memória 2">
+        </div>
+    </div>
+    <h1>Você se lembra?</h1>
+    <p>Nesse dia... Nos fomos em uma festa fantasia e acabamos nos encontrando mas
+        nem ficamos juntos já que não gostavamos um do outro.</p>
+    <h2>Essa memória é verdadeira?</h2>
+    <div class="grupo-button">
+        <button type="button" class="opcao" onclick="responder(2, 'errada', 'Memória 2')"> SIM </button>
+        <button type="button" class="opcao" onclick="responder(2, 'certa', 'Memória 2')"> NÃO </button>
+    </div>
+    <p>☆────୨ৎ────☆</p>
+    <p id="resposta2" class="caixa-resposta"></p>
+
+    <!-- MEMÓRIA 3 -->
+    <div class="galeria">
+        <div class="imagem">
+            <img src="foto3.jpeg" alt="Memória 3">
+        </div>
+    </div>
+    <h1>Você se lembra?</h1>
+    <p>Nesse dia... Nos fomos em uma lagoa de noite em Bauru e 
+        ficamos conversando sobre qualquer coisa, um dia totalmente 
+        esquecivel já que você foi embora no meio da noite.</p>
+        <h2>Essa memória é verdadeira?</h2>
+    <div class="grupo-button">
+        <button type="button" class="opcao" onclick="responder(3, 'errada', 'Memória 3')"> SIM </button>
+        <button type="button" class="opcao" onclick="responder(3, 'certa', 'Memória 3')"> NÃO </button>
+    </div>
+    <p>☆────୨ৎ────☆</p>
+    <p id="resposta3" class="caixa-resposta"></p>
+
+    <!-- MEMÓRIA 4 -->
+    <div class="galeria">
+        <div class="imagem">
+            <img src="foto4.jpeg" alt="Memória 4">
+        </div>
+    </div>
+    <h1>Você se lembra?</h1>
+    <p>Nesse dia... Foi a sua festa de aniversário, eu lembro que foi marcante porque em 
+        dois dias aconteceram varias coisas, no inicio fomos treinar no muay thai e depois 
+        no final do dia foi sua festa, mas ela aconteceu no dia 11 do 04, e logo no dia seguinte 
+        foi nosso dia, 12 do 04, me lembro das primeiras flores, as primeiras foram suas.
+    </p>
+    <h2>Essa memória é verdadeira?</h2>
+    <div class="grupo-button">
+        <button type="button" class="opcao" onclick="responder(4, 'certa', 'Memória 4')"> SIM </button>
+        <button type="button" class="opcao" onclick="responder(4, 'errada', 'Memória 4')"> NÃO </button>
+    </div>
+    <p>☆────୨ৎ────☆</p>
+    <p id="resposta4" class="caixa-resposta"></p>
+
+    <!-- MEMÓRIA 5 -->
+    <div class="galeria">
+        <div class="imagem">
+            <img src="foto5.jpeg" alt="Memória 5">
+        </div>
+    </div>
+    <h1>Você se lembra?</h1>
+    <p>Nesse dia... Foi no casamento de seus tios, eu não entendia se eles estavam se casando de novo ou so 
+        meio que refazendo o casamento, mas o melhor momento desse "casamento" foi quando ficamos sentados
+         perto da piscina apenas conversando sobre coisas aleatorias que mesmo não lembrando o assunto, sei
+        que foram importantes para formar nosso relacionamento atualmente.</p>
+    <h2>Essa memória é verdadeira?</h2>
+    <div class="grupo-button">
+        <button type="button" class="opcao" onclick="responder(5, 'certa', 'Memória 5')"> SIM </button>
+        <button type="button" class="opcao" onclick="responder(5, 'errada', 'Memória 5')"> NÃO </button>
+    </div>
+    <p>☆────୨ৎ────☆</p>
+    <p id="resposta5" class="caixa-resposta"></p>
+
+    <!-- MEMÓRIA 6 -->
+    <div class="galeria">
+        <div class="imagem">
+            <img src="foto6.jpeg" alt="Memória 6">
+        </div>
+    </div>
+    <h1>Você se lembra?</h1>
+    <p>Nesse dia... Foi a virada desse ano, onde começou esse novo capítulo, 
+        que daqui para frente apenas vai fortalecer nossa relação e contruir nosso futuro,
+        você foi meu primeiro beijo, meu primeiro abraço e espero que seja você sempre.
+    </p>
+    <h2>Essa memória é verdadeira?</h2>
+    <div class="grupo-button">
+        <button type="button" class="opcao" onclick="responder(6, 'certa', 'Memória 6')"> SIM </button>
+        <button type="button" class="opcao" onclick="responder(6, 'errada', 'Memória 6')"> NÃO </button>
+    </div>
+    <p>☆────୨ৎ────☆</p>
+    <p id="resposta6" class="caixa-resposta"></p>
+    <div id="resultado-final" class="caixa-resultado">
+        <h2>Resultado Final</h2>
+        <p id="placar-texto"></p>
+        <p id="mensagem-final"></p>
+        <button type="button" onclick="verResultadoFinal()">Ver quantas acertou</button>
+    </div>
+
+    <script>
+        const TOTAL_QUESTOES = 6;
+        const mensagens = {
+            1: {
+                certa: "Memoria verdadeira!!! Isso foi no dia 12/06/2025",
+                errada: "Memoria falsa, como você erraria isso?"
+            },
+            2: {
+                certa: "Memória falsa!!! Acredito que essa seja nossa primeira foto juntos, no casamento da minha prima com seu irmão, minha mãe disse que nos ficamos a festa toda de mãos dadas",
+                errada: "O que??? como você erraria isso??? certeza que é o Lucas?"
+            },
+            3: {
+                certa: "Memória falsa!!! Foi completamente o oposto, a memoria mais especial daquele ano, já que foi a primeira vez que viajamos juntos, e essa foto foi na virada de 2025 para 2026, foram as duas semanas mais felizes da minha vida, acordar do seu lado é um sonho",
+                errada: "Foi feio esse erro..."
+            },
+            4: {
+                certa: "Memória verdadeira!!! eu amei tudo que vivemos nesses dois dias",
+                errada: "oloko..."
+            },
+            5: {
+                certa: "Memória verdadeira!!! Mesmo tendo sido um dia simples, foi um momento muito especial para mim, 2023 foi um ano difícil para nos vermos, então cada momento junto foi especial",
+                errada: "Como voce fala que está errado???"
+            },
+            6: {
+                certa: "Eu te amo <3",
+                errada: "..."
+            }
+        };
+
+        // Guarda a última escolha de cada memória: { 1: "certa", 2: "errada", ... }
+        const respostas = {};
+
+        function VerificarNome() {
+            let checkbox = document.getElementById("chak");
+            let nome_lucas = document.getElementById("campo_nome").value.trim().toLowerCase();
+            let mensagem = document.getElementById("nome_errado");
+            if (checkbox.checked) {
+                mensagem.style.display = "block";
+                if (nome_lucas === "lucas") {
+                    mensagem.innerHTML = "Tudo bem... pode começar o QUIZ ";
+                } else {
+                    mensagem.innerHTML = "Você ou escreveu o nome errado ou não é meu namorado";
+                }
+            } else {
+                mensagem.style.display = "none";
+            }
+        }
+
+        function responder(numero, tipo) {
+            respostas[numero] = tipo;
+
+            let caixaResposta = document.getElementById("resposta" + numero);
+            caixaResposta.style.display = "block";
+            caixaResposta.innerHTML = mensagens[numero][tipo];
+            caixaResposta.style.borderLeftColor = tipo === "certa" ? "#2e8b57" : "#A33B5D";
+
+            atualizarPlacar(false);
+        }
+
+        function atualizarPlacar(mostrarAvisoPendentes) {
+            let acertos = 0;
+            let erros = 0;
+
+            for (let i = 1; i <= TOTAL_QUESTOES; i++) {
+                if (respostas[i] === "certa") acertos++;
+                if (respostas[i] === "errada") erros++;
+            }
+
+            let respondidas = acertos + erros;
+            let placarEl = document.getElementById("placar-texto");
+            let msgFinalEl = document.getElementById("mensagem-final");
+
+            placarEl.innerHTML = `Acertos: <strong>${acertos}</strong> / ${TOTAL_QUESTOES} | Erros: <strong>${erros}</strong>`;
+
+            if (respondidas < TOTAL_QUESTOES) {
+                if (mostrarAvisoPendentes) {
+                    msgFinalEl.innerHTML = `Ainda faltam ${TOTAL_QUESTOES - respondidas} memória(s) para responder.`;
+                } else {
+                    msgFinalEl.innerHTML = "";
+                }
+                return;
+            }
+
+            if (acertos === TOTAL_QUESTOES) {
+                msgFinalEl.innerHTML = "♡(˃͈ ˂͈ )";
+            } else if (acertos >= 4) {
+                msgFinalEl.innerHTML = "( ╹ -╹)?";
+            } else {
+                msgFinalEl.innerHTML = "╭∩╮( •̀_•́)╭∩╮";
+            }
+        }
+
+        function verResultadoFinal() {
+            document.getElementById("resultado-final").style.display = "block";
+            atualizarPlacar(true);
+        }
+    </script>
+</body>
